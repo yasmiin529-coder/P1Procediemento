@@ -1,0 +1,402 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.container{padding:1rem 0;font-family:var(--font-sans);color:var(--color-text-primary)}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1.25rem;border-bottom:0.5px solid var(--color-border-tertiary);padding-bottom:.875rem}
+.nav-btn{padding:5px 12px;font-size:12px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;font-family:var(--font-sans);transition:all .15s}
+.nav-btn.active{background:#D85A30;color:#fff;border-color:#D85A30}
+.nav-btn:hover:not(.active){background:var(--color-background-secondary)}
+.tab{display:none}.tab.active{display:block}
+.sec{font-size:17px;font-weight:500;margin-bottom:.875rem}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:.875rem 1.125rem;margin-bottom:.75rem}
+.card-title{font-size:13px;font-weight:500;margin-bottom:.5rem}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:.75rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
+.item{font-size:12px;color:var(--color-text-secondary);padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;gap:8px;align-items:flex-start;line-height:1.55}
+.item:last-child{border-bottom:none}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.dot-coral{background:#D85A30}.dot-blue{background:#378ADD}.dot-green{background:#1D9E75}.dot-amber{background:#BA7517}.dot-red{background:#E24B4A}.dot-purple{background:#7F77DD}.dot-gray{background:#888780}.dot-teal{background:#1D9E75}
+.atencao{background:#FAECE7;border-left:3px solid #D85A30;border-radius:0 8px 8px 0;padding:.575rem .825rem;margin:.5rem 0;font-size:12px;color:#4A1B0C;line-height:1.55}
+.atencao strong{font-weight:500;display:block;margin-bottom:2px;color:#4A1B0C}
+.nota{background:#E6F1FB;border-left:3px solid #378ADD;border-radius:0 8px 8px 0;padding:.575rem .825rem;margin:.5rem 0;font-size:12px;color:#0C447C;line-height:1.55}
+.nota strong{font-weight:500;display:block;margin-bottom:2px}
+.sumula{background:#EEEDFE;border:0.5px solid #AFA9EC;border-radius:8px;padding:.55rem .825rem;margin:.5rem 0;font-size:12px;color:#3C3489;line-height:1.55}
+.sumula strong{font-weight:500;display:block;margin-bottom:2px;color:#26215C}
+.highlight{background:#FAECE7;border-radius:6px;padding:5px 10px;font-size:12px;color:#993C1D;font-weight:500;margin:.375rem 0}
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:.625rem;margin:.5rem 0}
+.comp-box{border-radius:8px;padding:.75rem;font-size:12px}
+.comp-box h4{font-size:12px;font-weight:500;margin-bottom:.375rem}
+.comp-box li{margin-left:12px;margin-bottom:2px;line-height:1.5}
+.seq{display:flex;flex-direction:column;gap:5px;margin:.5rem 0}
+.seq-item{display:flex;align-items:flex-start;gap:8px}
+.seq-num{width:20px;height:20px;border-radius:50%;background:#D85A30;color:#fff;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.seq-text{font-size:12px;color:var(--color-text-primary);line-height:1.5}
+.tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500;margin-right:4px;margin-bottom:3px}
+.t-coral{background:#FAECE7;color:#993C1D}.t-blue{background:#E6F1FB;color:#185FA5}.t-green{background:#E1F5EE;color:#0F6E56}.t-amber{background:#FAEEDA;color:#854F0B}.t-red{background:#FCEBEB;color:#A32D2D}.t-purple{background:#EEEDFE;color:#534AB7}.t-gray{background:#F1EFE8;color:#5F5E5A}
+.pill-row{display:flex;flex-wrap:wrap;gap:5px;margin:.5rem 0}
+table.t{width:100%;border-collapse:collapse;font-size:12px}
+table.t th{text-align:left;padding:5px 8px;font-weight:500;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);color:var(--color-text-primary)}
+table.t td{padding:5px 8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-secondary);vertical-align:top}
+table.t tr:last-child td{border-bottom:none}
+</style>
+
+<div class="container">
+<div class="nav">
+  <button class="nav-btn active" onclick="show('u1')">1 — Elementos e Classificações</button>
+  <button class="nav-btn" onclick="show('u2')">2 — Espécies e Mérito</button>
+  <button class="nav-btn" onclick="show('u3')">3 — Atributos e Extinção</button>
+  <button class="nav-btn" onclick="show('u4')">4 — Poder: Conceito e Abuso</button>
+  <button class="nav-btn" onclick="show('u5')">5 — Discricionário, Vinculado e Regulamentar</button>
+  <button class="nav-btn" onclick="show('u6')">6 — Hierárquico, Disciplinar e Polícia</button>
+</div>
+
+<!-- ABA 1 -->
+<div id="u1" class="tab active">
+  <div class="sec">Atos Administrativos — Elementos e Classificações</div>
+  <div class="card">
+    <div class="card-title">Conceito</div>
+    <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6">Declaração unilateral do Estado (ou de quem lhe faça as vezes) no exercício de função administrativa, que produz efeitos jurídicos imediatos, com observância da lei e sujeita ao controle judicial.</p>
+    <div class="highlight" style="margin-top:.5rem">Difere do fato administrativo (acontecimento material sem declaração de vontade) e do ato de governo (ato político, não sujeito ao mesmo regime).</div>
+  </div>
+  <div class="card">
+    <div class="card-title">5 elementos (requisitos de validade) — mnemônico: <span class="tag t-coral">COFIM</span></div>
+    <div class="grid2">
+      <div>
+        <div class="item"><span class="dot dot-coral"></span><div><strong>C — Competência:</strong> atribuição legal para a prática do ato. Improrrogável, irrenunciável, pode ser delegada/avocada salvo vedação legal. Vício: ato nulo (se for de outra pessoa jurídica) ou anulável.</div></div>
+        <div class="item"><span class="dot dot-blue"></span><div><strong>O — Objeto (conteúdo):</strong> o que o ato dispõe; deve ser lícito, possível, determinado ou determinável. Vício: nulidade.</div></div>
+        <div class="item"><span class="dot dot-green"></span><div><strong>F — Forma:</strong> modo de exteriorização. Regra: forma escrita. Exigência de forma específica (edital, decreto) quando a lei determinar. Vício: nulidade (se forma essencial) ou irregularidade.</div></div>
+      </div>
+      <div>
+        <div class="item"><span class="dot dot-amber"></span><div><strong>I — (Mot)ivo:</strong> pressuposto de fato e de direito que justifica a prática do ato. Sujeito à teoria dos motivos determinantes.</div></div>
+        <div class="item"><span class="dot dot-purple"></span><div><strong>M — Finalidade:</strong> resultado que o ato deve produzir; sempre o interesse público. Finalidade específica = aquela prevista na lei para cada ato. Desvio de finalidade → nulidade.</div></div>
+        <div class="nota" style="margin-top:.5rem"><strong>Teoria dos motivos determinantes:</strong>Se a Adm. indicar motivo para a prática do ato, fica vinculada a ele, mesmo que o ato seja discricionário. Motivo falso ou inexistente → ato nulo.</div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Classificações dos atos administrativos</div>
+    <table class="t">
+      <tr><th>Critério</th><th>Espécies</th><th>Notas</th></tr>
+      <tr><td>Destinatários</td><td><span class="tag t-blue">Gerais</span> <span class="tag t-green">Individuais</span></td><td>Gerais: destinatários indeterminados, revogáveis. Individuais: destinatários certos, criam direitos.</td></tr>
+      <tr><td>Alcance</td><td><span class="tag t-coral">Internos</span> <span class="tag t-amber">Externos</span></td><td>Internos: efeitos só dentro da Adm. Externos: atingem administrados.</td></tr>
+      <tr><td>Grau de liberdade</td><td><span class="tag t-red">Vinculados</span> <span class="tag t-purple">Discricionários</span></td><td>Vinculado: lei esgota todos os elementos. Discricionário: lei deixa margem de oportunidade e conveniência.</td></tr>
+      <tr><td>Formação</td><td><span class="tag t-blue">Simples</span> <span class="tag t-green">Complexo</span> <span class="tag t-amber">Composto</span></td><td>Simples: 1 órgão. Complexo: 2+ órgãos autônomos (ex.: aposentadoria com TCU). Composto: 1 órgão + aprovação de outro.</td></tr>
+      <tr><td>Efeitos</td><td><span class="tag t-coral">Constitutivos</span> <span class="tag t-gray">Declaratórios</span> <span class="tag t-purple">Enunciativos</span></td><td>Constitutivos: criam, modificam ou extinguem situações. Declaratórios: reconhecem situação preexistente. Enunciativos: atestam fatos.</td></tr>
+      <tr><td>Situação jurídica</td><td><span class="tag t-blue">Ampliativos</span> <span class="tag t-red">Restritivos</span></td><td>Ampliativos: conferem faculdades (licença, autorização). Restritivos: limitam direitos (interdição, embargo).</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ABA 2 -->
+<div id="u2" class="tab">
+  <div class="sec">Atos Administrativos — Espécies e Mérito</div>
+  <div class="card">
+    <div class="card-title">Principais espécies de atos administrativos</div>
+    <div class="grid2">
+      <div>
+        <div class="item"><span class="dot dot-blue"></span><div><strong>Decreto / Regulamento:</strong> ato normativo do Chefe do Executivo; pode ser regulamentar (execução de lei) ou autônomo (art. 84, VI CF). Não pode inovar na ordem jurídica além do permitido.</div></div>
+        <div class="item"><span class="dot dot-green"></span><div><strong>Resolução / Portaria / Instrução:</strong> atos normativos de autoridades inferiores ao Chefe do Executivo; vinculam internamente.</div></div>
+        <div class="item"><span class="dot dot-coral"></span><div><strong>Circular / Despacho / Aviso:</strong> atos ordinatórios; disciplinam serviço interno; dirigidos a servidores.</div></div>
+        <div class="item"><span class="dot dot-amber"></span><div><strong>Licença:</strong> ato vinculado e definitivo; confere direito ao particular que preenche requisitos legais. Ex.: licença para construir, licença para exercer profissão. Não pode ser negada se preenchidos os requisitos.</div></div>
+        <div class="item"><span class="dot dot-amber"></span><div><strong>Autorização:</strong> ato discricionário e precário; exercício de atividade ou uso de bem público. Pode ser revogada a qualquer tempo sem indenização (regra). Ex.: autorização para porte de arma, para exploração de quiosque.</div></div>
+      </div>
+      <div>
+        <div class="item"><span class="dot dot-purple"></span><div><strong>Permissão:</strong> ato discricionário e precário para uso especial de bem público ou prestação de serviço público. Também revogável. Ex.: permissão de uso de praça.</div></div>
+        <div class="item"><span class="dot dot-blue"></span><div><strong>Admissão:</strong> ato vinculado que reconhece ao particular o direito de usar serviço público especial. Ex.: admissão em universidade pública após aprovação em vestibular.</div></div>
+        <div class="item"><span class="dot dot-red"></span><div><strong>Interdição / Embargo:</strong> atos restritivos; impedem o exercício de atividade ou uso de bem. Ex.: interdição de estabelecimento insalubre.</div></div>
+        <div class="item"><span class="dot dot-green"></span><div><strong>Homologação / Aprovação:</strong> atos de controle; verificam a legalidade (homologação) ou o mérito (aprovação) de ato anterior.</div></div>
+        <div class="item"><span class="dot dot-gray"></span><div><strong>Certidão / Atestado:</strong> atos enunciativos; reproduzem ou atestam fatos constantes de registros ou situações verificadas.</div></div>
+      </div>
+    </div>
+    <div class="atencao"><strong>Licença × Autorização × Permissão:</strong>Licença = vinculado + definitivo + direito subjetivo. Autorização = discricionário + precário + interesse particular. Permissão = discricionário + precário + interesse público/coletivo. É o trio mais cobrado em provas!</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Mérito administrativo</div>
+    <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.5rem">Núcleo discricionário do ato: <strong>conveniência</strong> (deve ser feito agora?) e <strong>oportunidade</strong> (é o melhor meio?). Exclusivo da Administração — o Judiciário não pode substituir o mérito, apenas controlar a legalidade.</p>
+    <div class="comp">
+      <div class="comp-box" style="background:#E1F5EE;color:#085041">
+        <h4 style="color:#0F6E56">O Judiciário PODE controlar</h4>
+        <ul>
+          <li>Competência do agente</li>
+          <li>Legalidade da forma</li>
+          <li>Existência e veracidade do motivo</li>
+          <li>Desvio de finalidade</li>
+          <li>Proporcionalidade e razoabilidade</li>
+          <li>Conceitos jurídicos indeterminados</li>
+        </ul>
+      </div>
+      <div class="comp-box" style="background:#FCEBEB;color:#791F1F">
+        <h4 style="color:#A32D2D">O Judiciário NÃO pode substituir</h4>
+        <ul>
+          <li>A escolha entre duas soluções igualmente legais</li>
+          <li>A conveniência do momento</li>
+          <li>A oportunidade política da medida</li>
+          <li>O "melhor" ato dentro da margem legal</li>
+        </ul>
+      </div>
+    </div>
+    <div class="sumula"><strong>STJ — posição consolidada</strong>O controle judicial dos atos discricionários alcança a proporcionalidade e razoabilidade, mas não substitui a valoração de mérito da Administração.</div>
+  </div>
+</div>
+
+<!-- ABA 3 -->
+<div id="u3" class="tab">
+  <div class="sec">Ato Administrativo — Atributos e Extinção</div>
+  <div class="card">
+    <div class="card-title">Atributos do ato administrativo — mnemônico: <span class="tag t-coral">PATI</span></div>
+    <div class="grid2">
+      <div>
+        <div class="item"><span class="dot dot-coral"></span><div><strong>P — Presunção de legitimidade e veracidade:</strong> o ato presume-se legal e verdadeiro até prova em contrário. Inversão do ônus da prova para o administrado. Permite execução imediata.</div></div>
+        <div class="item"><span class="dot dot-blue"></span><div><strong>A — Autoexecutoriedade:</strong> a Administração pode executar o ato por seus próprios meios, sem autorização judicial prévia. Pressupõe previsão legal ou urgência. Ex.: demolição de obra irregular, apreensão de mercadorias.</div></div>
+      </div>
+      <div>
+        <div class="item"><span class="dot dot-green"></span><div><strong>T — Tipicidade:</strong> o ato deve corresponder a figuras previamente definidas em lei. Impede a Adm. de praticar atos inominados para coagir o administrado. (Nem todos os autores incluem — Hely o inclui.)</div></div>
+        <div class="item"><span class="dot dot-amber"></span><div><strong>I — Imperatividade (coercibilidade):</strong> o ato impõe obrigações unilateralmente, independentemente da concordância do administrado. Não se aplica a atos ampliativos (licença, autorização).</div></div>
+      </div>
+    </div>
+    <div class="atencao"><strong>Autoexecutoriedade ≠ todo ato:</strong>Não é atributo universal. Só existe quando a lei prevê ou em casos de urgência. Ex.: cobrança de multa não é autoexecutável — exige execução fiscal.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Extinção do ato administrativo</div>
+    <div class="grid3">
+      <div style="background:#E6F1FB;border-radius:8px;padding:.75rem">
+        <p style="font-size:12px;font-weight:500;color:#185FA5;margin-bottom:5px">Revogação</p>
+        <div class="item" style="border:none;padding:2px 0"><span class="dot dot-blue"></span><span>Ato válido, mas inconveniente/inoportuno</span></div>
+        <div class="item" style="border:none;padding:2px 0"><span class="dot dot-blue"></span><span>Exercida pela própria Adm. (autotutela)</span></div>
+        <div class="item" style="border:none;padding:2px 0"><span class="dot dot-blue"></span><span>Efeitos ex nunc (não retroage)</span></div>
+        <div class="item" style="border:none;padding:2px 0"><span class="dot dot-blue"></span><span>Respeita direitos adquiridos</span></div>
+        <div class="item" style="border:none;padding:2px 0"><span class="dot dot-red"></span><span>Não cabe para atos vinculados, atos que geraram direitos adquiridos, atos exauridos</span></div>
+      </div>
+      <div style="background:#FCEBEB;border-radius:8px;padding:.75rem">
+        <p style="font-size:12px;font-weight:500;color:#A32D2D;margin-bottom:5px">Anulação</p>
+        <div class="item" style="border:none;padding:2px 0"><span class="dot dot-red"></span><span>Ato ilegal (vício em qualquer elemento)</span></div>
+        <div class="item" style="border:none;padding:2px 0"><span class="dot dot-red"></span><span>Pela Adm. (autotutela) ou Judiciário</span></div>
+        <div class="item" style="border:none;padding:2px 0"><span class="dot dot-red"></span><span>Efeitos ex tunc (retroage à origem)</span></div>
+        <div class="item" style="border:none;padding:2px 0"><span class="dot dot-red"></span><span>Pode gerar indenização ao administrado de boa-fé</span></div>
+        <div class="item" style="border:none;padding:2px 0"><span class="dot dot-red"></span><span>Prazo decadencial: 5 anos (Lei 9.784/99, art. 54) para anular atos que geraram efeitos favoráveis</span></div>
+      </div>
+      <div style="background:#FAEEDA;border-radius:8px;padding:.75rem">
+        <p style="font-size:12px;font-weight:500;color:#854F0B;margin-bottom:5px">Cassação / Caducidade / Contraposição</p>
+        <div class="item" style="border:none;padding:2px 0"><span class="dot dot-amber"></span><span><strong>Cassação:</strong> beneficiário descumpre condições. Ex.: cassação de licença.</span></div>
+        <div class="item" style="border:none;padding:2px 0"><span class="dot dot-amber"></span><span><strong>Caducidade:</strong> lei superveniente torna o ato incompatível.</span></div>
+        <div class="item" style="border:none;padding:2px 0"><span class="dot dot-amber"></span><span><strong>Contraposição (derrubada):</strong> ato posterior incompatível com o anterior extingue este.</span></div>
+        <div class="item" style="border:none;padding:2px 0"><span class="dot dot-amber"></span><span><strong>Renúncia:</strong> beneficiário abre mão do ato ampliativo.</span></div>
+      </div>
+    </div>
+    <div class="sumula" style="margin-top:.75rem"><strong>Súm. 473 STF</strong>A Administração pode anular seus próprios atos quando eivados de vícios que os tornam ilegais; pode revogá-los por motivo de conveniência ou oportunidade, respeitados os direitos adquiridos e ressalvada a apreciação judicial.</div>
+    <div class="comp" style="margin-top:.75rem">
+      <div class="comp-box" style="background:#E1F5EE;color:#085041">
+        <h4 style="color:#0F6E56">Convalidação (sanatória)</h4>
+        <ul>
+          <li>Ato com vício sanável pode ser convalidado</li>
+          <li>Vícios sanáveis: competência (não exclusiva) e forma (não essencial)</li>
+          <li>Efeitos ex tunc — retroage ao ato original</li>
+          <li>Faculdade da Adm. (não obrigação), salvo se não houver lesão ao interesse público nem a terceiros</li>
+        </ul>
+      </div>
+      <div class="comp-box" style="background:#FAECE7;color:#4A1B0C">
+        <h4 style="color:#993C1D">Vícios insanáveis (nulidade absoluta)</h4>
+        <ul>
+          <li>Objeto ilícito</li>
+          <li>Finalidade diversa do interesse público</li>
+          <li>Incompetência em razão de pessoa jurídica diversa</li>
+          <li>Motivo inexistente ou falso</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABA 4 -->
+<div id="u4" class="tab">
+  <div class="sec">Poderes da Administração — Conceito, Características e Abuso de Poder</div>
+  <div class="card">
+    <div class="card-title">Conceito e natureza dos poderes administrativos</div>
+    <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.5rem">Os poderes administrativos são instrumentais: existem não em benefício do agente, mas para que a Administração cumpra sua função de satisfazer o interesse público. São, ao mesmo tempo, <strong>poderes</strong> e <strong>deveres</strong> — o exercício é obrigatório quando as condições legais estão presentes.</p>
+    <div class="grid2">
+      <div>
+        <div class="item"><span class="dot dot-coral"></span><div><strong>Poder-dever de agir:</strong> o agente não pode se omitir quando a lei impõe a prática do ato. A inação é ilegítima tanto quanto o excesso.</div></div>
+        <div class="item"><span class="dot dot-blue"></span><div><strong>Irrenunciabilidade:</strong> o agente público não pode abrir mão das competências que a lei lhe conferiu, ainda que queira. A renúncia implica violação do dever funcional.</div></div>
+        <div class="item"><span class="dot dot-green"></span><div><strong>Indisponibilidade:</strong> os poderes pertencem à coletividade, não ao agente. Não podem ser cedidos, negociados ou transacionados.</div></div>
+      </div>
+      <div>
+        <div class="item"><span class="dot dot-amber"></span><div><strong>Proporcionalidade e razoabilidade:</strong> os poderes devem ser exercidos na exata medida necessária ao atingimento da finalidade pública. Excesso é abuso.</div></div>
+        <div class="item"><span class="dot dot-purple"></span><div><strong>Autotutela:</strong> poder-dever de a Administração revisar seus próprios atos, anulando os ilegais e revogando os inconvenientes (Súm. 346 e 473 STF).</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Abuso de poder</div>
+    <div class="highlight">Gênero: toda forma de exercício indevido, ilegítimo ou excessivo dos poderes administrativos.</div>
+    <div class="comp" style="margin-top:.625rem">
+      <div class="comp-box" style="background:#FCEBEB;color:#791F1F">
+        <h4 style="color:#A32D2D">Excesso de poder (espécie)</h4>
+        <ul>
+          <li>Agente atua além dos limites da sua competência</li>
+          <li>Vício de competência (elemento do ato)</li>
+          <li>Ex.: delegado que aplica punição reservada ao Secretário</li>
+          <li>Ex.: fiscal que lacra estabelecimento sem previsão legal</li>
+        </ul>
+      </div>
+      <div class="comp-box" style="background:#FAECE7;color:#4A1B0C">
+        <h4 style="color:#993C1D">Desvio de finalidade / poder (espécie)</h4>
+        <ul>
+          <li>Agente usa competência para fim diverso do previsto em lei</li>
+          <li>Vício de finalidade (elemento do ato)</li>
+          <li>Ex.: remoção de servidor por perseguição pessoal</li>
+          <li>Ex.: desapropriação para beneficiar particular</li>
+          <li>Pode ser oculto — prova-se por indícios</li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:.625rem">
+      <div>
+        <div class="card-title">Omissão como abuso</div>
+        <div class="item"><span class="dot dot-gray"></span><span>O não exercício de poder-dever também configura abuso quando causa dano ao administrado</span></div>
+        <div class="item"><span class="dot dot-gray"></span><span>Ex.: autoridade que retarda indefinidamente concessão de licença a que o particular tem direito</span></div>
+        <div class="item"><span class="dot dot-gray"></span><span>Cabe mandado de segurança para coibir omissão abusiva (art. 5º, LXIX CF)</span></div>
+      </div>
+      <div>
+        <div class="card-title">Consequências do abuso</div>
+        <div class="item"><span class="dot dot-red"></span><span>Nulidade do ato administrativo</span></div>
+        <div class="item"><span class="dot dot-red"></span><span>Responsabilidade civil do Estado (art. 37, §6º CF)</span></div>
+        <div class="item"><span class="dot dot-red"></span><span>Responsabilidade disciplinar do agente</span></div>
+        <div class="item"><span class="dot dot-red"></span><span>Responsabilidade penal (crime de abuso de autoridade — Lei 13.869/19)</span></div>
+        <div class="item"><span class="dot dot-red"></span><span>Controle judicial via MS, ação anulatória, ação popular</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABA 5 -->
+<div id="u5" class="tab">
+  <div class="sec">Poderes da Administração — Discricionário, Vinculado e Regulamentar</div>
+  <div class="card">
+    <div class="card-title">Poder vinculado × Poder discricionário</div>
+    <table class="t">
+      <tr><th>Aspecto</th><th>Poder Vinculado</th><th>Poder Discricionário</th></tr>
+      <tr><td>Margem de escolha</td><td>Nenhuma — a lei esgota todos os elementos</td><td>Oportunidade e conveniência (mérito)</td></tr>
+      <tr><td>Elementos livres</td><td>Nenhum</td><td>Motivo e/ou objeto (em regra)</td></tr>
+      <tr><td>Controle judicial</td><td>Total (legalidade + todos elementos)</td><td>Legalidade + proporcionalidade; nunca o mérito</td></tr>
+      <tr><td>Exemplos</td><td>Licença para construir, aposentadoria compulsória</td><td>Autorização de porte de arma, remoção de ofício</td></tr>
+      <tr><td>Direito subjetivo</td><td>Sim — preenchidos os requisitos, o ato é devido</td><td>Não — Adm. avalia se e quando praticar</td></tr>
+    </table>
+    <div class="atencao" style="margin-top:.625rem"><strong>Discricionariedade ≠ arbitrariedade:</strong>Discricionariedade é margem legal de escolha dentro da lei. Arbitrariedade é escolha fora ou contra a lei — sempre ilegal e anulável. A discricionariedade é controlada pelos princípios da proporcionalidade e razoabilidade.</div>
+    <div class="nota"><strong>Redução da discricionariedade a zero:</strong>Em casos concretos, a ponderação dos princípios pode reduzir a margem de escolha a uma única solução juridicamente possível (vinculação por princípios). Teoria da "única resposta correta" de Dworkin, adotada pela doutrina moderna.</div>
+  </div>
+  <div class="card">
+    <div class="card-title">Poder regulamentar</div>
+    <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.5rem">Competência do Chefe do Executivo para expedir atos normativos gerais e abstratos visando à fiel execução das leis (art. 84, IV CF) ou dispor sobre organização interna da Administração (art. 84, VI CF).</p>
+    <div class="grid2">
+      <div>
+        <div class="card-title" style="margin-top:.25rem">Regulamento de execução <span class="tag t-blue">art. 84, IV CF</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Detalha e operacionaliza a lei sem inovar</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Secundum legem — deve respeitar e não ultrapassar a lei</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Não pode criar direitos ou obrigações novos além dos previstos na lei</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Delegável (art. 84, par. único CF)</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Controle: ilegalidade (não inconstitucionalidade direta)</span></div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-top:.25rem">Regulamento autônomo <span class="tag t-coral">art. 84, VI CF</span></div>
+        <div class="item"><span class="dot dot-coral"></span><span>Hipóteses taxativas: (a) organização e funcionamento da Adm. federal sem aumento de despesa; (b) extinção de cargos vagos</span></div>
+        <div class="item"><span class="dot dot-coral"></span><span>Age onde não há lei prévia — inova na ordem jurídica de forma limitada</span></div>
+        <div class="item"><span class="dot dot-coral"></span><span>Indelegável</span></div>
+        <div class="item"><span class="dot dot-coral"></span><span>Controle: inconstitucionalidade direta (ADI/ADC)</span></div>
+        <div class="atencao" style="margin-top:.5rem"><strong>Brasil adota regulamento autônomo restrito:</strong>Diferente de outros países, o regulamento autônomo só cabe nas hipóteses expressas do art. 84, VI CF. Para o restante, o regulamento é sempre de execução — precisa de lei prévia.</div>
+      </div>
+    </div>
+    <div class="card-title" style="margin-top:.625rem">Poder normativo dos entes reguladores</div>
+    <div class="item"><span class="dot dot-purple"></span><span style="font-size:12px">Agências reguladoras (ANATEL, ANEEL, ANS etc.) têm competência normativa técnica delegada por lei — poder regulamentar ampliado para o setor regulado</span></div>
+    <div class="item"><span class="dot dot-purple"></span><span style="font-size:12px">Resoluções das agências têm força normativa, mas não podem ultrapassar a lei instituidora</span></div>
+    <div class="item"><span class="dot dot-purple"></span><span style="font-size:12px">Controle: judicial (legalidade) e político (Congresso, art. 49, V CF — sustação de atos)</span></div>
+  </div>
+</div>
+
+<!-- ABA 6 -->
+<div id="u6" class="tab">
+  <div class="sec">Poderes Administrativos — Hierárquico, Disciplinar e de Polícia</div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Poder hierárquico</div>
+      <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.55;margin-bottom:.5rem">Estrutura a organização interna da Administração em graus de autoridade, subordinação e controle.</p>
+      <div class="item"><span class="dot dot-coral"></span><div><strong>Dar ordens:</strong> autoridade superior ordena ao subordinado; este tem dever de obediência (salvo ordem manifestamente ilegal)</div></div>
+      <div class="item"><span class="dot dot-coral"></span><div><strong>Fiscalizar:</strong> superior controla o exercício das atribuições do subordinado</div></div>
+      <div class="item"><span class="dot dot-coral"></span><div><strong>Rever atos:</strong> superior pode anular ou revogar atos do subordinado</div></div>
+      <div class="item"><span class="dot dot-coral"></span><div><strong>Delegar:</strong> transferir competência para órgão ou agente de nível inferior (art. 12 Lei 9.784/99). Vedado: competência exclusiva, poder normativo, decisões de recursos adm.</div></div>
+      <div class="item"><span class="dot dot-coral"></span><div><strong>Avocar:</strong> superior chama para si competência do subordinado. Caráter excepcional e temporário. Vedada se for competência exclusiva do subordinado por lei.</div></div>
+      <div class="item"><span class="dot dot-coral"></span><div><strong>Dirimir conflitos:</strong> resolve disputas de competência entre subordinados</div></div>
+      <div class="atencao" style="margin-top:.5rem"><strong>Hierarquia só existe dentro da mesma pessoa jurídica:</strong>Não há hierarquia entre Adm. direta e indireta — apenas tutela/supervisão. Entre diferentes pessoas jurídicas há vinculação, não subordinação.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">Poder disciplinar</div>
+      <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.55;margin-bottom:.5rem">Competência de punir internamente infrações funcionais de servidores e demais sujeitos vinculados à Administração por relação especial de sujeição.</p>
+      <div class="item"><span class="dot dot-blue"></span><span>Destinatários: servidores públicos e particulares com vínculo contratual (concessionários, permissionários)</span></div>
+      <div class="item"><span class="dot dot-blue"></span><span>Sanções: advertência, suspensão, demissão, cassação de aposentadoria, destituição de cargo em comissão</span></div>
+      <div class="item"><span class="dot dot-blue"></span><span>Pressupõe instauração de PAD (Processo Administrativo Disciplinar) com ampla defesa e contraditório (art. 5º, LV CF)</span></div>
+      <div class="item"><span class="dot dot-blue"></span><span>Discricionariedade na graduação da pena — mas dentro dos limites legais e com proporcionalidade</span></div>
+      <div class="comp" style="margin-top:.625rem">
+        <div class="comp-box" style="background:#E6F1FB;color:#0C447C">
+          <h4 style="color:#185FA5">Poder disciplinar × Poder punitivo penal</h4>
+          <ul>
+            <li>Disciplinar: vínculo funcional, instância adm.</li>
+            <li>Penal: crime, instância judicial</li>
+            <li>Independência de instâncias (regra)</li>
+            <li>Absolvição penal repercute no adm. se negar a autoria ou a existência do fato</li>
+          </ul>
+        </div>
+        <div class="comp-box" style="background:#FAEEDA;color:#633806">
+          <h4 style="color:#854F0B">Sindicância</h4>
+          <ul>
+            <li>Instrumento preliminar/investigatório</li>
+            <li>Pode resultar em arquivamento, advertência/suspensão ≤ 30 dias ou instauração de PAD</li>
+            <li>Prazo: 30 dias (prorrogável)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="sumula"><strong>Súm. Vinculante 5 STF</strong>A falta de defesa técnica por advogado no PAD não ofende a Constituição.</div>
+      <div class="sumula"><strong>Súm. 592 STJ</strong>O excesso de prazo para conclusão do PAD só acarreta a nulidade se demonstrado prejuízo à defesa.</div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">Poder de polícia</div>
+    <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.5rem">Atividade da Administração que, limitando ou disciplinando direito, interesse ou liberdade, regula a prática de ato ou abstenção de fato em razão do interesse público (art. 78 CTN).</p>
+    <div class="grid2">
+      <div>
+        <div class="card-title" style="margin-top:.25rem">Atributos do poder de polícia</div>
+        <div class="item"><span class="dot dot-green"></span><div><strong>Discricionariedade:</strong> margem de escolha dos meios, do momento e da intensidade da atuação (regra — exceto atos vinculados como licenças)</div></div>
+        <div class="item"><span class="dot dot-green"></span><div><strong>Autoexecutoriedade:</strong> executa diretamente, sem prévia autorização judicial. Limites: apenas nas hipóteses legais ou em situações de urgência</div></div>
+        <div class="item"><span class="dot dot-green"></span><div><strong>Coercibilidade:</strong> imposição unilateral, com emprego legítimo da força se resistido</div></div>
+        <div class="card-title" style="margin-top:.625rem">Ciclo do poder de polícia (STJ — RE 633.782)</div>
+        <div class="seq">
+          <div class="seq-item"><div class="seq-num">1</div><span class="seq-text">Normativa: edição de normas restritivas</span></div>
+          <div class="seq-item"><div class="seq-num">2</div><span class="seq-text">Consentimento: licenças e autorizações</span></div>
+          <div class="seq-item"><div class="seq-num">3</div><span class="seq-text">Fiscalização: verificação do cumprimento</span></div>
+          <div class="seq-item"><div class="seq-num">4</div><span class="seq-text">Sanção: aplicação de penalidades pelo descumprimento</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-top:.25rem">Limites do poder de polícia</div>
+        <div class="item"><span class="dot dot-red"></span><span>Proporcionalidade: meio deve ser adequado e necessário ao fim</span></div>
+        <div class="item"><span class="dot dot-red"></span><span>Razoabilidade: medida deve ser racional e não abusiva</span></div>
+        <div class="item"><span class="dot dot-red"></span><span>Não pode aniquilar o direito que restringe — proibição de confisco</span></div>
+        <div class="item"><span class="dot dot-red"></span><span>Eficácia da taxa de polícia depende de órgão efetivamente instalado e em funcionamento (STF)</span></div>
+        <div class="card-title" style="margin-top:.625rem">Delegação a particulares</div>
+        <div class="item"><span class="dot dot-amber"></span><span>Atividades de consentimento e fiscalização: podem ser delegadas a pessoas jurídicas de direito privado integrantes da Adm. indireta (STF — RE 633.782)</span></div>
+        <div class="item"><span class="dot dot-amber"></span><span>Poder de polícia sancionador (aplicar multas): NÃO pode ser delegado a entidades puramente privadas sem vínculo com a Adm.</span></div>
+        <div class="item"><span class="dot dot-amber"></span><span>Entidades do terceiro setor e OS: não podem exercer poder de polícia</span></div>
+      </div>
+    </div>
+    <div class="sumula" style="margin-top:.625rem"><strong>STF — RE 633.782 (Tema 532)</strong>É constitucional a delegação do poder de polícia, por meio de lei, a pessoas jurídicas de direito privado integrantes da Adm. Pública indireta de capital social majoritariamente público que prestem exclusivamente serviço público de atuação própria do Estado e em regime não concorrencial.</div>
+    <div class="atencao"><strong>Taxa de polícia:</strong>A cobrança de taxa pelo exercício do poder de polícia exige que o órgão fiscalizador esteja efetivamente estruturado e em funcionamento. Mera existência legal não basta (STF, Súm. Vinculante 19 e RE 588.322).</div>
+  </div>
+</div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
