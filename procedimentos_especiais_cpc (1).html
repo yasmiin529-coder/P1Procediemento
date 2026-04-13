@@ -1,0 +1,543 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.container{padding:1rem 0;font-family:var(--font-sans);color:var(--color-text-primary)}
+.nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:1.25rem;border-bottom:0.5px solid var(--color-border-tertiary);padding-bottom:.875rem}
+.nav-btn{padding:5px 12px;font-size:12px;border-radius:20px;border:0.5px solid var(--color-border-secondary);background:var(--color-background-primary);color:var(--color-text-secondary);cursor:pointer;font-family:var(--font-sans);transition:all .15s}
+.nav-btn.active{background:#378ADD;color:#fff;border-color:#378ADD}
+.nav-btn:hover:not(.active){background:var(--color-background-secondary)}
+.tab{display:none}.tab.active{display:block}
+.sec{font-size:17px;font-weight:500;margin-bottom:.875rem;color:var(--color-text-primary)}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:12px;padding:.875rem 1.125rem;margin-bottom:.75rem}
+.card-title{font-size:13px;font-weight:500;margin-bottom:.5rem;color:var(--color-text-primary)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:.75rem}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
+.item{font-size:12px;color:var(--color-text-secondary);padding:4px 0;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;gap:8px;align-items:flex-start;line-height:1.55}
+.item:last-child{border-bottom:none}
+.dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.dot-blue{background:#378ADD}.dot-green{background:#1D9E75}.dot-amber{background:#BA7517}.dot-red{background:#E24B4A}.dot-purple{background:#7F77DD}.dot-teal{background:#1D9E75}.dot-gray{background:#888780}
+.art{display:inline;font-size:11px;padding:1px 6px;border-radius:4px;background:var(--color-background-secondary);color:var(--color-text-secondary);font-weight:500;margin-left:4px}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;font-weight:500;margin-right:4px;margin-bottom:3px}
+.bg-blue{background:#E6F1FB;color:#185FA5}.bg-green{background:#E1F5EE;color:#0F6E56}.bg-amber{background:#FAEEDA;color:#854F0B}.bg-red{background:#FCEBEB;color:#A32D2D}.bg-purple{background:#EEEDFE;color:#534AB7}.bg-gray{background:#F1EFE8;color:#5F5E5A}.bg-teal{background:#E1F5EE;color:#085041}
+.atencao{background:#FAEEDA;border-left:3px solid #BA7517;border-radius:0 8px 8px 0;padding:.575rem .825rem;margin:.5rem 0;font-size:12px;color:#633806;line-height:1.55}
+.atencao strong{font-weight:500;display:block;margin-bottom:2px;color:#412402}
+.nota{background:#E6F1FB;border-left:3px solid #378ADD;border-radius:0 8px 8px 0;padding:.575rem .825rem;margin:.5rem 0;font-size:12px;color:#0C447C;line-height:1.55}
+.nota strong{font-weight:500;display:block;margin-bottom:2px;color:#042C53}
+.sumula{background:#EEEDFE;border:0.5px solid #AFA9EC;border-radius:8px;padding:.55rem .825rem;margin:.5rem 0;font-size:12px;color:#3C3489;line-height:1.55}
+.sumula strong{font-weight:500;display:block;margin-bottom:2px;color:#26215C}
+.highlight{background:#E1F5EE;border-radius:6px;padding:5px 10px;font-size:12px;color:#0F6E56;font-weight:500;margin:.375rem 0}
+.seq{display:flex;flex-direction:column;gap:5px;margin:.5rem 0}
+.seq-item{display:flex;align-items:flex-start;gap:8px}
+.seq-num{width:20px;height:20px;border-radius:50%;background:#378ADD;color:#fff;font-size:10px;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px}
+.seq-text{font-size:12px;color:var(--color-text-primary);line-height:1.5}
+.comp{display:grid;grid-template-columns:1fr 1fr;gap:.625rem;margin:.5rem 0}
+.comp-box{border-radius:8px;padding:.75rem;font-size:12px}
+.comp-box h4{font-size:12px;font-weight:500;margin-bottom:.375rem}
+.comp-box li{margin-left:12px;margin-bottom:2px;line-height:1.5}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:.5rem 0}
+.flow-box{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:6px;padding:4px 10px;font-size:12px;color:var(--color-text-primary);text-align:center}
+.arrow{color:var(--color-text-secondary);font-size:14px}
+</style>
+
+<div class="container">
+<div class="nav">
+  <button class="nav-btn active" onclick="show('u1')">I — Teoria</button>
+  <button class="nav-btn" onclick="show('u2')">II — Consignação e Contas</button>
+  <button class="nav-btn" onclick="show('u3')">III — Possessórias</button>
+  <button class="nav-btn" onclick="show('u4')">IV — Divisão e Demarcação</button>
+  <button class="nav-btn" onclick="show('u5')">V — Dissolução e Embargos</button>
+  <button class="nav-btn" onclick="show('u6')">VI — Inventário e Partilha</button>
+</div>
+
+<!-- UNIDADE I -->
+<div id="u1" class="tab active">
+  <div class="sec">Unidade I — Especialização Procedimental</div>
+  <div class="card">
+    <div class="card-title">1.1 Teoria dos procedimentos especiais</div>
+    <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.5rem">O CPC adota como regra o <strong>procedimento comum</strong> (art. 318). O procedimento especial é exceção: aplicável quando a lei expressamente o prevê em razão da natureza do direito material ou da particularidade da pretensão.</p>
+    <div class="grid2">
+      <div>
+        <div class="item"><span class="dot dot-blue"></span><div><strong>Critério formal:</strong> disciplina legal específica pelo CPC ou legislação extravagante</div></div>
+        <div class="item"><span class="dot dot-green"></span><div><strong>Critério material:</strong> natureza do conflito exige rito diferenciado (ex.: posse, herança, sociedade)</div></div>
+        <div class="item"><span class="dot dot-amber"></span><div><strong>Subsidiariedade do comum:</strong> aplicam-se supletivamente as normas do procedimento comum quando o especial for omisso (art. 318, par. único)</div></div>
+      </div>
+      <div>
+        <div class="item"><span class="dot dot-purple"></span><div><strong>Cumulação de pedidos:</strong> possível entre pedido de rito especial e pedido de rito comum, desde que compatíveis e não haja prejuízo para o especial (art. 327, §2º)</div></div>
+        <div class="item"><span class="dot dot-red"></span><div><strong>Conversão:</strong> verificada inadequação do rito especial, o juiz pode converter para o procedimento comum (art. 321, aplicação analógica)</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">1.2 Mecanismos de especialização procedimental</div>
+    <div class="grid3">
+      <div style="background:#E6F1FB;border-radius:8px;padding:.75rem">
+        <p style="font-size:12px;font-weight:500;color:#185FA5;margin-bottom:4px">Cognição sumária</p>
+        <p style="font-size:12px;color:#0C447C">Decisões com base em juízo de probabilidade, sem exaurimento do contraditório. Ex.: liminares possessórias, tutelas de urgência.</p>
+      </div>
+      <div style="background:#E1F5EE;border-radius:8px;padding:.75rem">
+        <p style="font-size:12px;font-weight:500;color:#0F6E56;margin-bottom:4px">Bifasicidade</p>
+        <p style="font-size:12px;color:#085041">Procedimento dividido em duas fases autônomas. Ex.: ação de exigir contas (fase de prestação + fase de discussão), inventário (fase de habilitação + fase de partilha).</p>
+      </div>
+      <div style="background:#FAEEDA;border-radius:8px;padding:.75rem">
+        <p style="font-size:12px;font-weight:500;color:#854F0B;margin-bottom:4px">Força executiva imediata</p>
+        <p style="font-size:12px;color:#633806">Sentença já traz em si eficácia executiva sem necessidade de novo processo. Ex.: sentença da consignação, partilha, dissolução de sociedade.</p>
+      </div>
+      <div style="background:#EEEDFE;border-radius:8px;padding:.75rem">
+        <p style="font-size:12px;font-weight:500;color:#534AB7;margin-bottom:4px">Cumulação necessária</p>
+        <p style="font-size:12px;color:#3C3489">Alguns especiais reúnem obrigatoriamente pedidos que seriam distintos no comum. Ex.: inventário e partilha.</p>
+      </div>
+      <div style="background:#F1EFE8;border-radius:8px;padding:.75rem">
+        <p style="font-size:12px;font-weight:500;color:#5F5E5A;margin-bottom:4px">Intervenção de terceiros limitada</p>
+        <p style="font-size:12px;color:#444441">Certos procedimentos restringem modalidades de intervenção de terceiros para preservar a celeridade do rito.</p>
+      </div>
+      <div style="background:#FCEBEB;border-radius:8px;padding:.75rem">
+        <p style="font-size:12px;font-weight:500;color:#A32D2D;margin-bottom:4px">Fungibilidade</p>
+        <p style="font-size:12px;color:#791F1F">Algumas ações admitem fungibilidade entre si quando presentes os requisitos. Ex.: fungibilidade entre as possessórias (art. 554, §2º → art. 555).</p>
+      </div>
+    </div>
+    <div class="atencao" style="margin-top:.75rem"><strong>Ponto de prova:</strong>Procedimentos especiais do CPC/2015 estão nos arts. 539 a 770. Os extravagantes (Lei de Locações, ECA, CDC etc.) seguem suas próprias normas processuais, com aplicação subsidiária do CPC.</div>
+  </div>
+</div>
+
+<!-- UNIDADE II -->
+<div id="u2" class="tab">
+  <div class="sec">Unidade II — Consignação em Pagamento e Ação de Exigir Contas</div>
+
+  <div class="card">
+    <div class="card-title">2.1 Ação de consignação em pagamento <span class="art">arts. 539–549 CPC</span></div>
+    <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.5rem">Ação do devedor que quer pagar e não consegue. Permite extinguir a obrigação mediante depósito judicial, afastando mora e encargos.</p>
+    <div class="grid2">
+      <div>
+        <div class="card-title" style="margin-top:.25rem">Hipóteses de cabimento <span class="art">art. 335 CC + art. 539 CPC</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Credor ausente, incapaz sem representante, desconhecido ou duvidoso</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Recusa do credor em receber ou dar quitação</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Dívida litigiosa ou de credor incerto</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Quando dois ou mais credores reclamam o mesmo débito (pluralidade de credores)</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Perigo de violência em pagar pessoalmente</span></div>
+        <div class="nota" style="margin-top:.5rem"><strong>Consignação extrajudicial:</strong>Para obrigações em dinheiro, possível depósito em banco oficial antes da ação. Credor tem 10 dias para se manifestar. Silêncio = extinção da obrigação. Recusa = propositura da ação em 1 mês (art. 539, §§1º e 2º).</div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-top:.25rem">Procedimento</div>
+        <div class="seq">
+          <div class="seq-item"><div class="seq-num">1</div><span class="seq-text">Petição inicial + depósito da quantia ou da coisa devida (condição para citação)</span></div>
+          <div class="seq-item"><div class="seq-num">2</div><span class="seq-text">Citação do réu para levantar ou contestar em 15 dias</span></div>
+          <div class="seq-item"><div class="seq-num">3</div><span class="seq-text">Réu levanta sem contestar → extinção da obrigação; juiz declara extinta</span></div>
+          <div class="seq-item"><div class="seq-num">4</div><span class="seq-text">Réu contesta alegando: (a) insuficiência do depósito; (b) outro motivo</span></div>
+          <div class="seq-item"><div class="seq-num">5</div><span class="seq-text">Se alega insuficiência: autor pode complementar em 10 dias (art. 545)</span></div>
+          <div class="seq-item"><div class="seq-num">6</div><span class="seq-text">Sentença: procedente → depósito extingue a obrigação; improcedente → credor levanta + mora do devedor</span></div>
+        </div>
+        <div class="atencao"><strong>Réu não levanta nem contesta:</strong>Revelia → julgamento de procedência; depósito converte-se em pagamento.</div>
+      </div>
+    </div>
+    <div class="grid2" style="margin-top:.75rem">
+      <div>
+        <div class="card-title">Pluralidade de credores <span class="art">art. 548 CPC</span></div>
+        <div class="item"><span class="dot dot-amber"></span><span>Devedor deposita e os credores disputam entre si quem tem direito ao valor</span></div>
+        <div class="item"><span class="dot dot-amber"></span><span>Devedor fica fora da controvérsia após o depósito — liberado da obrigação</span></div>
+        <div class="item"><span class="dot dot-amber"></span><span>Juiz decide o conflito entre os credores no mesmo processo</span></div>
+      </div>
+      <div>
+        <div class="card-title">Consignação de coisa incerta <span class="art">art. 547 CPC</span></div>
+        <div class="item"><span class="dot dot-purple"></span><span>Autor requere a intimação do réu para exercer o direito de escolha (se a escolha couber ao credor)</span></div>
+        <div class="item"><span class="dot dot-purple"></span><span>Recusa ou silêncio do credor → escolha passa ao devedor</span></div>
+        <div class="item"><span class="dot dot-purple"></span><span>Após escolha, segue o rito comum da consignação</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">2.2 Ação de exigir contas <span class="art">arts. 550–553 CPC</span></div>
+    <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.5rem">Ação bifásica. Legitimado ativo: quem tem direito de exigir contas de quem administra bens ou interesses alheios (inventariante, administrador, gestor de negócios, tutor, curador etc.).</p>
+    <div class="comp">
+      <div class="comp-box" style="background:#E6F1FB;color:#0C447C">
+        <h4 style="color:#185FA5">Fase 1 — obrigação de prestar</h4>
+        <ul>
+          <li>Citação do réu para apresentar as contas em 15 dias</li>
+          <li>Réu apresenta: passa à fase 2</li>
+          <li>Réu não apresenta ou nega obrigação: sentença que o condena a prestar (e já fixa prazo)</li>
+          <li>Apelação da sentença da fase 1 tem efeito devolutivo apenas</li>
+        </ul>
+      </div>
+      <div class="comp-box" style="background:#E1F5EE;color:#085041">
+        <h4 style="color:#0F6E56">Fase 2 — discussão das contas</h4>
+        <ul>
+          <li>Réu apresenta as contas em forma mercantil (receitas, despesas, saldo)</li>
+          <li>Autor manifesta em 15 dias</li>
+          <li>Instrução se necessário</li>
+          <li>Sentença: apura saldo credor ou devedor</li>
+          <li>Sentença já é título executivo (art. 552)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="atencao"><strong>Réu que também quer exigir contas do autor:</strong>Deve fazê-lo por reconvenção no mesmo processo (art. 553). Não cabe ação autônoma posterior.</div>
+    <div class="nota"><strong>Quem administra alheio e quer prestar contas:</strong>Usa ação de prestação de contas (mesmos arts.) — o polo ativo inverte-se, mas o rito é idêntico.</div>
+  </div>
+</div>
+
+<!-- UNIDADE III -->
+<div id="u3" class="tab">
+  <div class="sec">Unidade III — Ações Possessórias</div>
+
+  <div class="card">
+    <div class="card-title">3.1 Disposições gerais <span class="art">arts. 554–568 CPC</span></div>
+    <div class="grid2">
+      <div>
+        <div class="item"><span class="dot dot-green"></span><div><strong>Fungibilidade:</strong> o juiz pode conceder proteção possessória diferente da pedida se os pressupostos autorizarem (art. 554, §2º → art. 555). Ex.: pede reintegração, juiz concede manutenção.</div></div>
+        <div class="item"><span class="dot dot-green"></span><div><strong>Cumulação permitida (art. 555):</strong> o autor pode cumular com o pedido possessório: (a) condenação em perdas e danos; (b) indenização dos frutos; (c) imposição de medida para evitar nova turbação/esbulho; (d) desfazimento de construção ou plantação.</div></div>
+        <div class="item"><span class="dot dot-amber"></span><div><strong>Caráter dúplice:</strong> réu pode, na contestação, formular pedido possessório contra o autor — sem necessidade de reconvenção (art. 556).</div></div>
+        <div class="item"><span class="dot dot-red"></span><div><strong>Exceção de domínio:</strong>Não cabe nos interditos possessórios — a discussão é exclusivamente sobre a posse, nunca sobre a propriedade (Súm. 487 STF).</div></div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-top:.25rem">Posse nova × posse velha</div>
+        <div class="comp">
+          <div class="comp-box" style="background:#E1F5EE;color:#085041">
+            <h4 style="color:#0F6E56">Posse nova (≤ 1 ano e 1 dia)</h4>
+            <ul>
+              <li>Liminar possível inaudita altera parte</li>
+              <li>Rito especial dos arts. 562-564</li>
+              <li>Audiência de justificação prévia se necessário</li>
+            </ul>
+          </div>
+          <div class="comp-box" style="background:#FAEEDA;color:#633806">
+            <h4 style="color:#854F0B">Posse velha (> 1 ano e 1 dia)</h4>
+            <ul>
+              <li>Sem liminar possessória automática</li>
+              <li>Segue rito comum após a resposta</li>
+              <li>Tutela de urgência do art. 300 ainda é possível</li>
+            </ul>
+          </div>
+        </div>
+        <div class="atencao"><strong>Atenção ao prazo:</strong>O marco é a data do esbulho/turbação, não do ajuizamento. Conta-se da violação da posse.</div>
+      </div>
+    </div>
+    <div class="sumula"><strong>Súm. 228 STJ</strong>É inadmissível o interdito proibitório para a proteção do direito autoral.</div>
+    <div class="sumula"><strong>Súm. 487 STF</strong>Será deferida a posse a quem, evidentemente, tiver o domínio, se com base neste for ela disputada.</div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">3.2 Manutenção e reintegração de posse <span class="art">arts. 560–566 CPC</span></div>
+      <div class="comp">
+        <div class="comp-box" style="background:#E6F1FB;color:#0C447C">
+          <h4 style="color:#185FA5">Manutenção de posse</h4>
+          <ul>
+            <li>Cabível: turbação (perturbação sem perda da posse)</li>
+            <li>Pedido: que cesse a turbação</li>
+            <li>Posse ainda é exercida pelo autor</li>
+          </ul>
+        </div>
+        <div class="comp-box" style="background:#FCEBEB;color:#791F1F">
+          <h4 style="color:#A32D2D">Reintegração de posse</h4>
+          <ul>
+            <li>Cabível: esbulho (perda da posse)</li>
+            <li>Pedido: devolução da posse</li>
+            <li>Autor foi privado da posse</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card-title" style="margin-top:.625rem">Requisitos da petição inicial <span class="art">art. 561</span></div>
+      <div class="item"><span class="dot dot-blue"></span><span>Prova da posse</span></div>
+      <div class="item"><span class="dot dot-blue"></span><span>Turbação ou esbulho praticado pelo réu</span></div>
+      <div class="item"><span class="dot dot-blue"></span><span>Data do ato (para verificar posse nova/velha)</span></div>
+      <div class="item"><span class="dot dot-blue"></span><span>Continuação da turbação ou perda da posse</span></div>
+      <div class="card-title" style="margin-top:.625rem">Procedimento (posse nova) <span class="art">arts. 562–564</span></div>
+      <div class="seq">
+        <div class="seq-item"><div class="seq-num">1</div><span class="seq-text">Petição + prova documental da posse e do ato</span></div>
+        <div class="seq-item"><div class="seq-num">2</div><span class="seq-text">Juiz: prova documental suficiente → defere liminar; insuficiente → audiência de justificação (réu intimado, sem contraditório pleno)</span></div>
+        <div class="seq-item"><div class="seq-num">3</div><span class="seq-text">Liminar deferida → citação do réu para contestar em 15 dias</span></div>
+        <div class="seq-item"><div class="seq-num">4</div><span class="seq-text">Contestação + instrução + sentença</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">3.3 Interdito proibitório <span class="art">arts. 567–568 CPC</span></div>
+      <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.55;margin-bottom:.5rem">Ação preventiva: não houve turbação nem esbulho ainda, mas há ameaça concreta e séria de violação.</p>
+      <div class="item"><span class="dot dot-purple"></span><span>Pressuposto: justo receio de ser molestado na posse</span></div>
+      <div class="item"><span class="dot dot-purple"></span><span>Pedido: cominação de pena pecuniária (astreintes) para o caso de violação futura</span></div>
+      <div class="item"><span class="dot dot-purple"></span><span>Aplica-se o mesmo rito das ações possessórias (art. 568)</span></div>
+      <div class="item"><span class="dot dot-purple"></span><span>Fungível: se no curso da ação houver turbação ou esbulho, converte-se automaticamente em manutenção ou reintegração</span></div>
+      <div class="atencao" style="margin-top:.5rem"><strong>Diferença central:</strong>Manutenção e reintegração são ações repressivas (reagem a ato já praticado). Interdito proibitório é preventivo (reage a ameaça).</div>
+      <div class="card-title" style="margin-top:.625rem">Litígios coletivos pela posse <span class="art">art. 565 CPC</span></div>
+      <div class="item"><span class="dot dot-amber"></span><span>Área urbana ou rural com grande número de pessoas: juiz designa audiência de mediação antes de apreciar a liminar</span></div>
+      <div class="item"><span class="dot dot-amber"></span><span>Intimação do MP obrigatória; Defensoria Pública se houver hipossuficientes</span></div>
+      <div class="item"><span class="dot dot-amber"></span><span>Se ação ajuizada dentro de 1 ano e 1 dia do esbulho: audiência é prévia à liminar</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIDADE IV -->
+<div id="u4" class="tab">
+  <div class="sec">Unidade IV — Divisão e Demarcação de Terras Particulares</div>
+
+  <div class="card">
+    <div class="card-title">4.1 Disposições gerais <span class="art">arts. 569–573 CPC</span></div>
+    <div class="comp">
+      <div class="comp-box" style="background:#E6F1FB;color:#0C447C">
+        <h4 style="color:#185FA5">Demarcação</h4>
+        <ul>
+          <li>Fixar, aviventar ou renovar os limites entre imóveis contíguos</li>
+          <li>Legitimado: qualquer proprietário de imóvel</li>
+          <li>Pressuposto: incerteza ou disputa sobre os limites</li>
+          <li>Arts. 574 a 587 CPC</li>
+        </ul>
+      </div>
+      <div class="comp-box" style="background:#E1F5EE;color:#085041">
+        <h4 style="color:#0F6E56">Divisão</h4>
+        <ul>
+          <li>Dividir imóvel em comum, pondo fim ao condomínio</li>
+          <li>Legitimado: condômino (ninguém é obrigado a permanecer em condomínio)</li>
+          <li>Pressuposto: existência de condomínio</li>
+          <li>Arts. 588 a 598 CPC</li>
+        </ul>
+      </div>
+    </div>
+    <div class="item" style="margin-top:.5rem"><span class="dot dot-amber"></span><span style="font-size:12px">Cumulação possível: se o imóvel a dividir precisar antes ser demarcado, cumulam-se os pedidos na mesma ação (art. 570)</span></div>
+    <div class="item"><span class="dot dot-amber"></span><span style="font-size:12px">O juiz pode nomear perito (agrimensor) para elaborar planta e memorial descritivo</span></div>
+    <div class="item"><span class="dot dot-amber"></span><span style="font-size:12px">Partes: réus são todos os confrontantes (demarcação) ou todos os condôminos (divisão)</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">4.2 Demarcação <span class="art">arts. 574–587 CPC</span></div>
+      <div class="seq">
+        <div class="seq-item"><div class="seq-num">1</div><span class="seq-text">Petição inicial: descrição dos limites a serem fixados + documentos (títulos de propriedade, planta)</span></div>
+        <div class="seq-item"><div class="seq-num">2</div><span class="seq-text">Citação dos réus (confrontantes). Se muitos, por edital possível</span></div>
+        <div class="seq-item"><div class="seq-num">3</div><span class="seq-text">Contestação em 15 dias (prazo comum quando há litisconsórcio)</span></div>
+        <div class="seq-item"><div class="seq-num">4</div><span class="seq-text">Instrução: perícia obrigatória (agrimensor) → planta e memorial</span></div>
+        <div class="seq-item"><div class="seq-num">5</div><span class="seq-text">Sentença: fixa os limites e determina a elaboração da planta definitiva</span></div>
+        <div class="seq-item"><div class="seq-num">6</div><span class="seq-text">Após trânsito em julgado: averbação no Registro de Imóveis</span></div>
+      </div>
+      <div class="atencao"><strong>Marcos:</strong>Após a sentença, o perito (ou comissão de peritos) instala os marcos no terreno. Pode haver discussão sobre os marcos na fase de execução da sentença.</div>
+    </div>
+    <div class="card">
+      <div class="card-title">4.3 Divisão <span class="art">arts. 588–598 CPC</span></div>
+      <div class="seq">
+        <div class="seq-item"><div class="seq-num">1</div><span class="seq-text">Petição inicial: título da propriedade + identificação da quota de cada condômino</span></div>
+        <div class="seq-item"><div class="seq-num">2</div><span class="seq-text">Citação de todos os condôminos e credores hipotecários</span></div>
+        <div class="seq-item"><div class="seq-num">3</div><span class="seq-text">Contestação: discute-se o direito de dividir e as cotas</span></div>
+        <div class="seq-item"><div class="seq-num">4</div><span class="seq-text">Sentença parcial: reconhece o direito de dividir e fixa as cotas (art. 596, I)</span></div>
+        <div class="seq-item"><div class="seq-num">5</div><span class="seq-text">Perito elabora plano de divisão: quinhões + compensações em dinheiro se necessário</span></div>
+        <div class="seq-item"><div class="seq-num">6</div><span class="seq-text">Sentença final: homologa a divisão; título para registro</span></div>
+      </div>
+      <div class="nota"><strong>Licitação dos quinhões:</strong>Se não for possível divisão cômoda, o bem pode ser leiloado e o valor dividido entre os condôminos (art. 598 + art. 1.322 CC).</div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIDADE V -->
+<div id="u5" class="tab">
+  <div class="sec">Unidade V — Dissolução Parcial de Sociedade e Embargos de Terceiro</div>
+
+  <div class="card">
+    <div class="card-title">5.1 Ação de dissolução parcial de sociedade <span class="art">arts. 599–609 CPC</span></div>
+    <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.5rem">Permite a retirada de sócio, resolução parcial do vínculo e apuração dos haveres, sem dissolver toda a sociedade.</p>
+    <div class="grid2">
+      <div>
+        <div class="card-title" style="margin-top:.25rem">Hipóteses de cabimento <span class="art">art. 599</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Dissolução parcial por vontade de sócio (retirada imotivada em sociedade por prazo indeterminado)</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Exclusão judicial de sócio (falta grave, incapacidade, declaração de falência)</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Falecimento de sócio e herdeiros não ingressam na sociedade</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Exercício do direito de retirada (recesso)</span></div>
+        <div class="nota" style="margin-top:.5rem"><strong>Sociedade anônima fechada:</strong>Admite-se a dissolução parcial por analogia quando há quebra da affectio societatis (STJ, REsp 1.303.284).</div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-top:.25rem">Legitimidade <span class="art">art. 600</span></div>
+        <div class="item"><span class="dot dot-green"></span><span>Sócio — para retirada ou exclusão de outro</span></div>
+        <div class="item"><span class="dot dot-green"></span><span>Espólio do sócio falecido — para apurar haveres</span></div>
+        <div class="item"><span class="dot dot-green"></span><span>Herdeiros do sócio falecido</span></div>
+        <div class="item"><span class="dot dot-green"></span><span>Sociedade — para exclusão de sócio</span></div>
+        <div class="card-title" style="margin-top:.625rem">Procedimento</div>
+        <div class="seq">
+          <div class="seq-item"><div class="seq-num">1</div><span class="seq-text">Citação da sociedade e dos sócios (todos)</span></div>
+          <div class="seq-item"><div class="seq-num">2</div><span class="seq-text">Sentença: dissolve parcialmente e determina apuração de haveres</span></div>
+          <div class="seq-item"><div class="seq-num">3</div><span class="seq-text">Perito apura os haveres (data-base: data da resolução)</span></div>
+          <div class="seq-item"><div class="seq-num">4</div><span class="seq-text">Sentença fixa o valor dos haveres → título executivo</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="atencao"><strong>Data-base de apuração (art. 605):</strong>Retirada imotivada: data do aviso. Exclusão por falta grave: data da assembleia. Falecimento: data da morte. Declaração de falência: data da sentença falimentar. A data é crucial para o cálculo dos haveres!</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">5.2 Embargos de terceiro <span class="art">arts. 674–681 CPC</span></div>
+    <p style="font-size:12px;color:var(--color-text-secondary);line-height:1.6;margin-bottom:.5rem">Ação do terceiro que não é parte no processo e tem bens atingidos por ato de constrição judicial (penhora, arresto, sequestro, registro, arrolamento etc.).</p>
+    <div class="grid2">
+      <div>
+        <div class="card-title" style="margin-top:.25rem">Legitimidade ativa <span class="art">art. 674</span></div>
+        <div class="item"><span class="dot dot-purple"></span><span>Proprietário de bem constrito</span></div>
+        <div class="item"><span class="dot dot-purple"></span><span>Possuidor (tutela da posse)</span></div>
+        <div class="item"><span class="dot dot-purple"></span><span>Cônjuge/companheiro com meação atingida</span></div>
+        <div class="item"><span class="dot dot-purple"></span><span>Adquirente de bem em fraude à execução discutida pelo devedor</span></div>
+        <div class="card-title" style="margin-top:.625rem">Prazo <span class="art">art. 675</span></div>
+        <div class="item"><span class="dot dot-red"></span><span>Na fase de conhecimento: até o trânsito em julgado</span></div>
+        <div class="item"><span class="dot dot-red"></span><span>Na fase de execução: até 5 dias após a arrematação (antes da assinatura da carta)</span></div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-top:.25rem">Procedimento</div>
+        <div class="seq">
+          <div class="seq-item"><div class="seq-num">1</div><span class="seq-text">Distribuição por dependência ao juízo que ordenou a constrição</span></div>
+          <div class="seq-item"><div class="seq-num">2</div><span class="seq-text">Juiz pode conceder liminar de suspensão da constrição (art. 678)</span></div>
+          <div class="seq-item"><div class="seq-num">3</div><span class="seq-text">Embargado (credor) é citado para contestar em 15 dias</span></div>
+          <div class="seq-item"><div class="seq-num">4</div><span class="seq-text">Instrução e sentença; se procedente: bem liberado</span></div>
+        </div>
+        <div class="atencao"><strong>Embargos de terceiro × exceção de pré-executividade:</strong>ETP é incidente dentro do próprio processo de execução, sem dilação probatória. Embargos de terceiro é ação autônoma para quem é alheio ao processo.</div>
+        <div class="sumula"><strong>Súm. 195 STJ</strong>Em embargos de terceiro não se anula ato jurídico, por fraude contra credores.</div>
+        <div class="sumula"><strong>Súm. 393 STJ</strong>A exceção de pré-executividade é admissível na execução fiscal relativamente às matérias conhecíveis de ofício que não demandem dilação probatória.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIDADE VI -->
+<div id="u6" class="tab">
+  <div class="sec">Unidade VI — Inventário e Partilha</div>
+
+  <div class="card">
+    <div class="card-title">6.1–6.2 Disposições gerais e legitimidade <span class="art">arts. 610–614 CPC</span></div>
+    <div class="grid2">
+      <div>
+        <div class="item"><span class="dot dot-blue"></span><span>Abertura da sucessão → obrigatoriedade de inventário para transmissão dos bens</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Prazo para abertura: 2 meses da morte (art. 611). Excedido, incide multa fiscal</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Prazo para encerramento: 12 meses (prorrogável pelo juiz)</span></div>
+        <div class="item"><span class="dot dot-blue"></span><span>Competência: foro do domicílio do autor da herança (art. 48)</span></div>
+      </div>
+      <div>
+        <div class="card-title" style="margin-top:.25rem">Legitimidade para requerer o inventário <span class="art">art. 616</span></div>
+        <div class="item"><span class="dot dot-green"></span><span>Cônjuge/companheiro sobrevivente</span></div>
+        <div class="item"><span class="dot dot-green"></span><span>Herdeiros (legítimos ou testamentários)</span></div>
+        <div class="item"><span class="dot dot-green"></span><span>Legatário, MP, Fazenda Pública, administrador da herança, credor</span></div>
+        <div class="atencao" style="margin-top:.5rem"><strong>Legitimidade concorrente:</strong>Qualquer dos legitimados pode requerer. Se o cônjuge/companheiro ou herdeiro não requerer em 60 dias da abertura, o juiz nomeia inventariante dativo ou qualquer interessado pode requerer.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">6.3 Inventariante e primeiras declarações <span class="art">arts. 617–625 CPC</span></div>
+      <div class="card-title" style="font-size:12px;margin-bottom:.375rem">Ordem de preferência para nomeação <span class="art">art. 617</span></div>
+      <div class="seq">
+        <div class="seq-item"><div class="seq-num">1</div><span class="seq-text">Cônjuge/companheiro sobrevivente (se na posse dos bens)</span></div>
+        <div class="seq-item"><div class="seq-num">2</div><span class="seq-text">Herdeiro que estiver na posse e administração dos bens</span></div>
+        <div class="seq-item"><div class="seq-num">3</div><span class="seq-text">Qualquer herdeiro</span></div>
+        <div class="seq-item"><div class="seq-num">4</div><span class="seq-text">Herdeiro menor (representado)</span></div>
+        <div class="seq-item"><div class="seq-num">5</div><span class="seq-text">Legatário, testamenteiro, cessionário do herdeiro</span></div>
+        <div class="seq-item"><div class="seq-num">6</div><span class="seq-text">Inventariante judicial / dativo (quando não há herdeiro no Brasil)</span></div>
+      </div>
+      <div class="card-title" style="margin-top:.625rem">Primeiras declarações <span class="art">art. 620</span></div>
+      <div class="item"><span class="dot dot-amber"></span><span>Inventariante presta compromisso e em 20 dias apresenta as primeiras declarações</span></div>
+      <div class="item"><span class="dot dot-amber"></span><span>Conteúdo: qualificação do de cujus, bens, dívidas, herdeiros</span></div>
+      <div class="item"><span class="dot dot-amber"></span><span>Base para o processo de inventário</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">6.4 Citações e impugnações <span class="art">arts. 626–629 CPC</span></div>
+      <div class="item"><span class="dot dot-blue"></span><span>Após as primeiras declarações: citação de todos os herdeiros, legatários, cônjuge, Fazenda Pública, MP (se houver incapazes)</span></div>
+      <div class="item"><span class="dot dot-blue"></span><span>Prazo para impugnar as declarações: 15 dias</span></div>
+      <div class="item"><span class="dot dot-blue"></span><span>Impugnação pode versar sobre: qualidade de herdeiro, bens omitidos, avaliação, dívidas</span></div>
+      <div class="item"><span class="dot dot-blue"></span><span>Questão de alta indagação (ex.: filiação, validade do testamento): juiz remete ao processo contencioso (art. 612)</span></div>
+      <div class="nota" style="margin-top:.5rem"><strong>Questão de alta indagação:</strong>Quando a resolução da questão exige instrução probatória incompatível com o inventário (procedimento de jurisdição voluntária). O juiz sobreresta o inventário ou remete as partes às vias ordinárias.</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">6.5–6.6 Avaliação, cálculo do imposto e colações <span class="art">arts. 630–638 CPC</span></div>
+      <div class="item"><span class="dot dot-purple"></span><span>Avaliação por perito nomeado pelo juiz; herdeiros podem impugnar o laudo em 15 dias</span></div>
+      <div class="item"><span class="dot dot-purple"></span><span>Após avaliação: cálculo do ITCMD (imposto causa mortis) pela Fazenda Estadual</span></div>
+      <div class="item"><span class="dot dot-purple"></span><span>Herdeiros e Fazenda podem impugnar o cálculo; o juiz decide</span></div>
+      <div class="card-title" style="margin-top:.625rem">Colações <span class="art">arts. 639–641 CPC + arts. 2.002–2.012 CC</span></div>
+      <div class="item"><span class="dot dot-amber"></span><span>Herdeiros necessários que receberam doações em vida do de cujus devem conferir (colacionar) esses valores ao monte hereditário</span></div>
+      <div class="item"><span class="dot dot-amber"></span><span>Objetivo: igualar os quinhões dos herdeiros necessários</span></div>
+      <div class="item"><span class="dot dot-amber"></span><span>Dispensa de colação: possível por ato expresso do doador ou se o bem foi dado como adiantamento de herança com dispensa</span></div>
+      <div class="item"><span class="dot dot-amber"></span><span>Sonegação: herdeiro que oculta bem sujeito a colação perde o direito sobre ele (art. 1.992 CC)</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">6.7 Pagamento das dívidas <span class="art">arts. 642–646 CPC</span></div>
+      <div class="item"><span class="dot dot-red"></span><span>Credores do espólio podem habilitar seus créditos no inventário</span></div>
+      <div class="item"><span class="dot dot-red"></span><span>Credor que não habilitar pode cobrar do herdeiro após a partilha (até o limite do quinhão recebido)</span></div>
+      <div class="item"><span class="dot dot-red"></span><span>Se o espólio for insolvente: juiz suspende o inventário e converte em insolvência civil (procedimento próprio)</span></div>
+      <div class="item"><span class="dot dot-red"></span><span>Herdeiros podem pagar a dívida ou reservar bens para pagamento futuro</span></div>
+      <div class="atencao" style="margin-top:.5rem"><strong>Ordem de responsabilidade:</strong>Dívidas do de cujus → espólio responde primeiro. Só depois da partilha é que a responsabilidade se fragmenta pelos quinhões dos herdeiros.</div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">6.8 Partilha <span class="art">arts. 647–658 CPC</span></div>
+      <div class="comp">
+        <div class="comp-box" style="background:#E6F1FB;color:#0C447C">
+          <h4 style="color:#185FA5">Partilha amigável</h4>
+          <ul>
+            <li>Todos os herdeiros capazes e em acordo</li>
+            <li>Escritura pública ou termo nos autos</li>
+            <li>Homologada pelo juiz</li>
+          </ul>
+        </div>
+        <div class="comp-box" style="background:#FCEBEB;color:#791F1F">
+          <h4 style="color:#A32D2D">Partilha judicial</h4>
+          <ul>
+            <li>Herdeiros incapazes, ausentes ou em litígio</li>
+            <li>Juiz delibera sobre a partilha</li>
+            <li>Pode nomear partidor</li>
+          </ul>
+        </div>
+      </div>
+      <div class="item" style="margin-top:.5rem"><span class="dot dot-green"></span><span>Esboço da partilha: elaborado pelo partidor e submetido ao juiz</span></div>
+      <div class="item"><span class="dot dot-green"></span><span>Após homologação: sentença da partilha → título para registro</span></div>
+      <div class="item"><span class="dot dot-green"></span><span>Rescisão da partilha: ação anulatória (art. 657) no prazo de 1 ano ou ação rescisória se o vício for de sentença</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title">6.9 Arrolamento <span class="art">arts. 659–667 CPC</span></div>
+      <div class="comp">
+        <div class="comp-box" style="background:#E1F5EE;color:#085041">
+          <h4 style="color:#0F6E56">Arrolamento simples <span style="font-size:11px">(art. 659)</span></h4>
+          <ul>
+            <li>Todos os herdeiros capazes e concordes</li>
+            <li>Qualquer valor de herança</li>
+            <li>Herdeiros declaram valor dos bens e já fazem a partilha</li>
+            <li>Mais célere que o inventário pleno</li>
+          </ul>
+        </div>
+        <div class="comp-box" style="background:#FAEEDA;color:#633806">
+          <h4 style="color:#854F0B">Arrolamento sumário <span style="font-size:11px">(art. 664)</span></h4>
+          <ul>
+            <li>Herança de valor até 1.000 salários mínimos</li>
+            <li>Herdeiros indicam bens e partilha</li>
+            <li>ITCMD pago antes da homologação</li>
+            <li>Rito mais simplificado ainda</li>
+          </ul>
+        </div>
+      </div>
+      <div class="atencao"><strong>Imposto no arrolamento sumário:</strong>Fazenda não pode embargar a homologação; deve cobrar eventual diferença por lançamento tributário autônomo. A homologação independe da concordância da Fazenda (art. 664, §2º).</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">6.10 Possibilidades extrajudiciais</div>
+    <div class="grid3">
+      <div style="background:#E1F5EE;border-radius:8px;padding:.75rem">
+        <p style="font-size:12px;font-weight:500;color:#0F6E56;margin-bottom:4px">Inventário extrajudicial <span class="art">art. 610 CPC + Res. 35 CNJ</span></p>
+        <p style="font-size:12px;color:#085041;line-height:1.55">Escritura pública em tabelionato. Requisitos: todos os herdeiros maiores, capazes e concordes; não haver testamento (salvo autorização judicial); presença obrigatória de advogado.</p>
+      </div>
+      <div style="background:#E6F1FB;border-radius:8px;padding:.75rem">
+        <p style="font-size:12px;font-weight:500;color:#185FA5;margin-bottom:4px">Separação e divórcio extrajudicial <span class="art">art. 733 CPC</span></p>
+        <p style="font-size:12px;color:#0C447C;line-height:1.55">Dissolução consensual do casamento por escritura pública. Sem filhos menores ou incapazes. Com advogado. Dispensa homologação judicial.</p>
+      </div>
+      <div style="background:#FAEEDA;border-radius:8px;padding:.75rem">
+        <p style="font-size:12px;font-weight:500;color:#854F0B;margin-bottom:4px">Testamento com herdeiros discordantes</p>
+        <p style="font-size:12px;color:#633806;line-height:1.55">Se houver testamento, o inventário extrajudicial exige prévia autorização judicial (STJ, REsp 1.808.767). Regra: testamento = inventário judicial.</p>
+      </div>
+    </div>
+    <div class="atencao" style="margin-top:.75rem"><strong>Ponto de prova recorrente:</strong>Presença de herdeiro incapaz → inventário necessariamente judicial, mesmo que os demais sejam maiores e concordes. A incapacidade de um afasta o extrajudicial para todos.</div>
+    <div class="sumula"><strong>Súm. 542 STJ</strong>A ação de cobrança das contribuições condominiais proposta contra o nu-proprietário e o usufrutuário é admitida, podendo o condomínio optar por incluir ambos no polo passivo.</div>
+  </div>
+</div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
